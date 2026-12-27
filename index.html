@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<title>VELORA test versions</title>
+<link rel="icon" href="icon.png">
+<style>
+:root{color-scheme:light dark;--bg:#fbf5fd;--a:#ffd0e3;--b:#d5c0fa;--ink:#210a3a;--soft:#5b4675;--pane:#ffffffa8;--edge:#ffffffd9;--line:#836e9f;--from:#8431dc;--to:#4a1391;--on:#fff;--bad:#b0203f}
+@media(prefers-color-scheme:dark){:root{--bg:#0c0518;--a:#451250;--b:#2f1370;--ink:#fbf4ff;--soft:#c4b2de;--pane:#cfa8ff26;--edge:#e3ccff3d;--line:#a18cc6;--from:#fbd0f6;--to:#cf86f7;--on:#28083f;--bad:#ff98ac}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;padding:max(40px,env(safe-area-inset-top)) 20px 40px;font:17px/1.5 ui-rounded,-apple-system,system-ui,sans-serif;color:var(--ink);background:radial-gradient(90% 60% at 0 0,var(--a),transparent),radial-gradient(90% 60% at 100% 25%,var(--b),transparent),var(--bg)}
+main{max-width:460px;margin:auto}
+header img{width:76px;height:76px;border-radius:18px;display:block}
+h1{font-size:30px;line-height:1.2;margin:18px 0 6px;letter-spacing:-.02em}
+h2{font-size:21px;margin:0}
+p{margin:6px 0;color:var(--soft)}
+section,form{margin-top:22px;padding:22px;border-radius:26px;background:var(--pane);border:1px solid var(--edge)}
+label{display:block;font-weight:600;margin-bottom:8px}
+input{width:100%;font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:13px 15px}
+button{width:100%;min-height:52px;margin-top:14px;border:0;border-radius:99px;font:inherit;font-weight:600;color:var(--on);background:linear-gradient(135deg,var(--from),var(--to));cursor:pointer}
+button:disabled{opacity:.65;cursor:default}
+:focus-visible{outline:3px solid var(--line);outline-offset:3px}
+ol{padding-left:22px;margin:14px 0 0}li{margin:6px 0}
+.note{margin-top:22px}#say:not(:empty){color:var(--bad);margin-top:12px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <header><img src="icon.png" alt=""><h1>VELORA test versions</h1><p id="lead">Enter the password to see the files.</p></header>
+  <form id="gate">
+    <label for="word">Password</label>
+    <input id="word" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>
+    <button id="open">Unlock</button>
+    <p id="say" role="alert"></p>
+  </form>
+  <div id="files" aria-live="polite" hidden></div>
+  <noscript><p>This page needs JavaScript to unlock the files.</p></noscript>
+</main>
+<script src="page.js"></script>
+</body>
+</html>
