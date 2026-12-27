@@ -100,7 +100,7 @@ $("gate").onsubmit = async (event) => {
     $("files").append(...files.map((file) => card(key, file)));
     const note = document.createElement("p");
     note.className = "note";
-    note.textContent = "These versions work only on the home Wi-Fi, while the Mac that runs VELORA is on. Use made-up records.";
+    note.textContent = "These versions work anywhere, without the Mac. Create an account in the app: it and your records stay on that phone. VELORA AI answers from your records, without the online AI or voice.";
     $("files").append(note);
     $("files").hidden = false;
   } catch (error) {
