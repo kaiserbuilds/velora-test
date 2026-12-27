@@ -2,10 +2,22 @@
 const $ = (id) => document.getElementById(id);
 const bytes = (text) => new TextEncoder().encode(text);
 const get = async (path) => {
-  const reply = await fetch(path, { cache: "no-cache" });
+  const reply = await fetch(path, { cache: "no-cache", signal: AbortSignal.timeout(60000) });
   if (!reply.ok) throw new Error("offline");
   return new Uint8Array(await reply.arrayBuffer());
 };
+/** A slow or lost piece is asked for again, so one bad moment doesn't lose the whole download. */
+const getPiece = async (path) => {
+  for (let tries = 1; ; tries++) {
+    try {
+      return await get(path);
+    } catch (error) {
+      if (tries === 5) throw error;
+      await new Promise((resolve) => setTimeout(resolve, tries * 1000));
+    }
+  }
+};
+const AT_ONCE = 8;
 const decrypt = (key, name, data) =>
   crypto.subtle.decrypt({ name: "AES-GCM", iv: data.slice(0, 12), additionalData: bytes(name) }, key, data.slice(12));
 
@@ -43,12 +55,22 @@ function card(key, file) {
     button.disabled = true;
     said.textContent = "";
     try {
-      const parts = [];
-      for (let i = 0; i < file.parts; i++) {
-        button.textContent = `Downloading, ${Math.round((i / file.parts) * 100)}%`;
-        const name = `${file.id}.${i}`;
-        parts.push(await decrypt(key, name, await get(`${name}.bin`)));
-      }
+      const parts = new Array(file.parts);
+      let next = 0;
+      let done = 0;
+      const show = () => (button.textContent = `Downloading, ${Math.round((done / file.parts) * 100)}%`);
+      const fetchPieces = async () => {
+        while (next < file.parts) {
+          const i = next++;
+          const name = `${file.id}.${i}`;
+          parts[i] = await decrypt(key, name, await getPiece(`${name}.bin`));
+          done++;
+          show();
+        }
+      };
+      show();
+      said.textContent = "Keep this page open until it finishes.";
+      await Promise.all(Array.from({ length: AT_ONCE }, fetchPieces));
       const url = URL.createObjectURL(new Blob(parts, { type: file.type }));
       const link = document.createElement("a");
       link.href = url;
